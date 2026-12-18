@@ -1,0 +1,97 @@
+:root {
+    --bs-primary: #0170b9;
+    --bs-primary-rgb: 1, 112, 185;
+    --bs-link-color: #0170b9;
+    --bs-link-color-rgb: 1, 112, 185;
+    --bs-link-hover-color: #01507f;
+    --bs-link-hover-color-rgb: 1, 80, 127;
+    --bs-body-bg: #f5f6f8;
+    --bs-body-color: #2f3337;
+    --tinta-suave: #596069;
+}
+
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.saltar { position: absolute; left: -999px; top: 0; background: #fff; padding: .75rem 1rem; z-index: 10; }
+.saltar:focus { left: 1rem; top: 1rem; }
+
+.barra { background: #fff; border-bottom: 1px solid #e3e5e8; }
+.logo { height: 2.75rem; width: auto; }
+.marca { font-weight: 600; color: var(--bs-body-color); padding-left: 1rem; border-left: 1px solid #d5d8dc; line-height: 1.2; }
+.nav-link { color: var(--bs-body-color); border-radius: .5rem; padding: .5rem .9rem !important; }
+.nav-link:hover { background: #eef3f8; }
+.nav-link.activo { background: #0170b9; color: #fff; }
+
+main:focus { outline: none; }
+.pie { border-top: 1px solid #e3e5e8; background: #fff; color: var(--tinta-suave); }
+
+.titulo-pagina { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+.titulo-pagina h1 { font-size: 1.75rem; font-weight: 700; margin: 0; }
+.titulo-pagina p { margin: .25rem 0 0; color: var(--tinta-suave); }
+
+.panel { background: #fff; border: 1px solid #e3e5e8; border-radius: .75rem; padding: 1.25rem; }
+.panel + .panel { margin-top: 1.5rem; }
+.panel h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+
+.contador { background: #fff; border: 1px solid #e3e5e8; border-left: 4px solid #0170b9; border-radius: .75rem; padding: 1rem 1.25rem; height: 100%; }
+.contador .numero { font-size: 2.25rem; font-weight: 700; line-height: 1; color: #0170b9; }
+.contador .rotulo { color: var(--tinta-suave); margin-top: .35rem; }
+
+.table { --bs-table-bg: #fff; }
+.table a:not(.btn) { text-decoration: none; }
+.table a:not(.btn):hover { text-decoration: underline; }
+.table > :not(caption) > * > * { padding: .85rem 1rem; vertical-align: middle; }
+.table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-suave); background: #f5f6f8; font-weight: 600; }
+.table-responsive { border: 1px solid #e3e5e8; border-radius: .6rem; }
+.table-responsive .table { margin-bottom: 0; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.btn { min-height: 2.5rem; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; }
+.btn-sm { min-height: 2rem; }
+.btn-primary { --bs-btn-bg: #0170b9; --bs-btn-border-color: #0170b9; --bs-btn-hover-bg: #01598f; --bs-btn-hover-border-color: #01598f; --bs-btn-active-bg: #01507f; }
+.btn-outline-primary { --bs-btn-color: #0170b9; --bs-btn-border-color: #0170b9; --bs-btn-hover-bg: #0170b9; --bs-btn-hover-border-color: #0170b9; }
+.form-control, .form-select { min-height: 2.75rem; }
+.form-label { font-weight: 600; font-size: .9rem; }
+.ayuda { color: var(--tinta-suave); font-size: .85rem; }
+
+:focus-visible { outline: 3px solid #0170b9; outline-offset: 2px; }
+
+.ficha dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-suave); font-weight: 600; }
+.ficha dd { margin-bottom: 1rem; }
+.vacio { text-align: center; color: var(--tinta-suave); padding: 2rem 1rem; border: 1px dashed #c3c8ce; border-radius: .6rem; background: #fff; }
+
+.estado-error { text-align: center; padding: 3rem 1rem; }
+.estado-error .codigo { font-size: 3.5rem; font-weight: 700; color: #0170b9; line-height: 1; }
+
+@media (max-width: 575.98px) {
+    .logo { height: 2.25rem; }
+    .marca { font-size: .9rem; padding-left: .6rem; }
+    .titulo-pagina h1 { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Texto de tablas con el mismo color que el resto de la página */
+.table { --bs-table-color: var(--bs-body-color); }
+
+/* Contadores del inicio: compactos para que quepan tres en una fila en móvil */
+@media (max-width: 575.98px) {
+    .contador { padding: .75rem .85rem; border-left-width: 3px; }
+    .contador .numero { font-size: 1.6rem; }
+    .contador .rotulo { font-size: .8rem; }
+}
+
+/* Móvil: cada fila de tabla se convierte en una tarjeta, sin desplazamiento horizontal */
+@media (max-width: 575.98px) {
+    .table-responsive:has(.tabla-apilada) { border: 0; background: transparent; overflow: visible; }
+    .tabla-apilada thead { display: none; }
+    .tabla-apilada, .tabla-apilada tbody, .tabla-apilada tr, .tabla-apilada td { display: block; width: 100%; }
+    .tabla-apilada { --bs-table-bg: transparent; }
+    .tabla-apilada tr { background: #fff; border: 1px solid #e3e5e8; border-radius: .6rem; padding: .35rem .9rem; margin-bottom: .75rem; }
+    .tabla-apilada > :not(caption) > * > * { padding: .4rem 0; border: 0; }
+    .tabla-apilada td { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; text-align: right; }
+    .tabla-apilada td::before { content: attr(data-label); flex: 0 0 auto; color: var(--tinta-suave); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; text-align: left; }
+    .tabla-apilada td:first-child { font-size: 1.05rem; padding-top: .6rem; justify-content: flex-start; text-align: left; }
+    .tabla-apilada td:first-child::before { display: none; }
+    .tabla-apilada td[data-label="Acciones"] { justify-content: flex-end; border-top: 1px solid #eef0f2; margin-top: .35rem; padding: .6rem 0 .45rem; }
+    .tabla-apilada td[data-label="Acciones"]::before { display: none; }
+}
